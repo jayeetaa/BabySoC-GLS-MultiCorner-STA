@@ -1,0 +1,25 @@
+BabySoC GLS - Step 1 Checkpoint Results
+Checkpoint: 30.15 us (30150000 ps)
+
+Pre-synthesis:
+RV_TO_DAC = 1
+OUT = 0.003225806451612903
+
+Post-synthesis:
+RV_TO_DAC = 1
+DAC_REFERENCE_OUT = 0.003225806451612903
+Actual OUT = 0
+
+Checkpoint comparison:
+The digital RV_TO_DAC value matches between pre-synthesis and post-synthesis simulations.
+The testbench-only DAC_REFERENCE_OUT calculation matches the pre-synthesis OUT value.
+The actual post-synthesis OUT does not match. Yosys reduced the real-valued analog DAC
+interface to scalar digital ports, so the analog output is not preserved by this
+digital synthesis flow. This limitation is explicitly reported.
+
+Startup:
+Both simulations initially show an unknown (X) RV_TO_DAC value before the
+sequential logic settles. The testbench applies reset during startup.
+The first observed transition to code 17 occurs at approximately 141.665 ns
+in pre-synthesis and 163.5 ns in post-synthesis simulation.
+At the required 30.15 us checkpoint, both simulations show RV_TO_DAC = 1.
