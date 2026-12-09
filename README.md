@@ -61,7 +61,70 @@ Detailed values: [GLS checkpoint results](GLS_Study/checkpoint_results.txt)
 
 *To be added: photograph of the required hand-drawn paper diagram.*
 
-## Steps 2-6
+## Step 2 - Reference Multi-Corner STA
+
+### Reference constraints
+
+The reference STA uses a 10 ns clock on `pll/CLK`, without clock uncertainty or I/O delays.
+
+Constraint file: `STA_Study/constraints/reference.sdc`
+
+The synthesized BabySoC netlist was analyzed using OpenSTA 3.2.0 across all 13 SKY130 process-voltage-temperature corners.
+
+### Multi-corner results
+
+| Corner | Worst setup slack (ns) | Worst hold slack (ns) | Setup WNS (ns) | Setup TNS (ns) |
+|---|---:|---:|---:|---:|
+| tt_025C_1v80 | 1.16 | 0.31 | 0.00 | 0.00 |
+| ff_100C_1v65 | 2.23 | 0.25 | 0.00 | 0.00 |
+| ff_100C_1v95 | 3.44 | 0.20 | 0.00 | 0.00 |
+| ff_n40C_1v56 | 0.93 | 0.29 | 0.00 | 0.00 |
+| ff_n40C_1v65 | 2.23 | 0.26 | 0.00 | 0.00 |
+| ff_n40C_1v76 | 2.95 | 0.22 | 0.00 | 0.00 |
+| ss_100C_1v40 | -13.21 | 0.91 | -13.21 | -8787.38 |
+| ss_100C_1v60 | -5.79 | 0.64 | -5.79 | -3645.24 |
+| ss_n40C_1v28 | -57.57 | 1.83 | -57.57 | -36352.76 |
+| ss_n40C_1v35 | -36.39 | 1.35 | -36.39 | -23366.01 |
+| ss_n40C_1v40 | -27.32 | 1.12 | -27.32 | -17448.94 |
+| ss_n40C_1v44 | -22.33 | 0.99 | -22.33 | -13949.33 |
+| ss_n40C_1v76 | -4.68 | 0.50 | -4.68 | -2393.55 |
+
+All 13 corners reported zero hold WNS and zero hold TNS, indicating no hold violations.
+
+Positive worst setup slack means no setup violation at that corner. Negative setup slack indicates a setup timing violation.
+
+### Focus corner: ss_100C_1v60
+
+- Worst setup slack: -5.79 ns (VIOLATED).
+- Worst hold slack: +0.64 ns (MET).
+- Setup WNS: -5.79 ns.
+- Setup TNS: -3645.24 ns.
+- Hold WNS: 0.00 ns.
+- Hold TNS: 0.00 ns.
+
+### Focus-corner timing paths
+
+**Worst setup path:** Startpoint `_9493_`, endpoint `_8721_`, slack -5.79 ns.
+
+![Focus corner setup path](STA_Study/screenshots/reference_focus_setup_path.png)
+
+**Worst hold path:** Startpoint `_8641_`, endpoint `_9483_`, slack +0.64 ns.
+
+![Focus corner hold path](STA_Study/screenshots/reference_focus_hold_path.png)
+
+### Evidence and scripts
+
+- `STA_Study/scripts/reference_mc_sta.tcl` - Multi-corner STA script.
+- `STA_Study/scripts/corners.txt` - List of 13 corners.
+- `STA_Study/constraints/reference.sdc` - Reference timing constraints.
+- `STA_Study/reports/reference_mc_sta.log` - Complete STA report.
+- `STA_Study/screenshots/` - Terminal evidence and timing-path screenshots.
+
+### Step 2 conclusion
+
+The reference analysis shows that setup timing is violated in the slow corners, with the most negative setup slack at `ss_n40C_1v28` (-57.57 ns). The assigned focus corner `ss_100C_1v60` has a setup violation of -5.79 ns but passes hold timing with +0.64 ns slack. These reference results will be used for the Step 3 hand prediction and subsequent custom-constraint analysis.
+
+## Steps 3-6
 
 Pending completion.
 

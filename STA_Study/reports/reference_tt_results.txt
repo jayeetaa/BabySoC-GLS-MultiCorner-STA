@@ -1,0 +1,19 @@
+Step 2 - Reference STA
+Corner: tt_025C_1v80
+Clock period: 10.00 ns
+Clock uncertainty: None
+I/O delays: None
+
+Setup:
+Startpoint: _9604_
+Endpoint: _9451_
+Data arrival: 8.67 ns
+Data required: 9.84 ns
+Slack: +1.16 ns (MET)
+
+Hold:
+Startpoint: _8641_
+Endpoint: _9483_
+Data arrival: 0.27 ns
+Data required: -0.03 ns
+Slack: +0.31 ns (MET)
