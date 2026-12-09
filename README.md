@@ -252,7 +252,81 @@ Increasing the clock period from 10 ns to 12 ns improves setup slack across all 
 
 ## Step 5 - Focus-Corner Timing Path Analysis
 
-Pending completion.
+The custom timing analysis was examined at the assigned focus corner,
+`ss_100C_1v60`, using the 12 ns clock and the assigned setup and hold
+uncertainties.
+
+### Custom timing constraints
+
+- Clock period: 12.00 ns
+- Setup uncertainty: 0.35 ns
+- Hold uncertainty: 0.10 ns
+- Timing corner: `ss_100C_1v60`
+
+The detailed path report was generated using OpenSTA
+`report_checks` with the `slew`, `capacitance`, `input_pins`, and
+`fanout` fields.
+
+### Worst setup path
+
+- Startpoint: `_9493_`
+- Endpoint: `_8721_`
+- Path type: Maximum (setup)
+- Data arrival time: 15.434 ns
+- Data required time: 11.299 ns
+- Setup slack: **-4.136 ns (VIOLATED)**
+
+There are eight combinational cells between the launching and capturing
+flip-flops:
+
+| Cell | Cell delay (ns) |
+|---|---:|
+| NOR4 | 4.870 |
+| CLKINV | 3.406 |
+| O21AI | 1.445 |
+| NAND3 | 0.440 |
+| NOR2 | 2.666 |
+| CLKINV | 1.284 |
+| O21AI | 0.519 |
+| A21OI | 0.267 |
+
+The negative setup slack indicates that this path does not meet the
+required setup timing at this corner.
+
+Hand-drawn setup path:
+
+![Custom worst setup path](STA_Study/screenshots/step5_custom_setup_path.jpeg)
+
+### Worst hold path
+
+- Startpoint: `_8641_`
+- Endpoint: `_9483_`
+- Path type: Minimum (hold)
+- Data arrival time: 0.531 ns
+- Data required time: -0.011 ns
+- Hold slack: **+0.542 ns (MET)**
+
+This is a direct flip-flop-to-flip-flop path with no combinational cells
+between the two registers. The positive hold slack indicates that the
+path meets the hold requirement.
+
+Hand-drawn hold path:
+
+![Custom worst hold path](STA_Study/screenshots/step5_custom_hold_path.jpeg)
+
+### Step 5 conclusion
+
+At `ss_100C_1v60`, the worst setup path violates timing by 4.136 ns,
+while the worst hold path meets timing with 0.542 ns of positive slack.
+The setup path contains eight combinational cells, whereas the hold path
+is a direct register-to-register connection.
+
+### Evidence and scripts
+
+- `STA_Study/scripts/focus_corner_paths.tcl` - Detailed focus-corner path report script.
+- `STA_Study/reports/focus_corner_paths.log` - OpenSTA detailed setup and hold reports.
+- `STA_Study/screenshots/step5_custom_setup_path.jpeg` - Hand-drawn setup path.
+- `STA_Study/screenshots/step5_custom_hold_path.jpeg` - Hand-drawn hold path.
 
 ---
 
