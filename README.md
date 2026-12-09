@@ -335,4 +335,42 @@ is a direct register-to-register connection.
 
 ## Step 6 - PLL/DAC Timing Constraints
 
-Pending completion.
+### Why PLL and DAC do not appear in reg2reg reports
+
+The default `report_checks` reg2reg analysis focuses on timing paths
+between sequential elements controlled by defined clocks.
+
+- **PLL:** The PLL is a clock-generation macro. Its internal circuitry
+  is not ordinary sequential logic in the synthesized BabySoC netlist.
+- **DAC:** The DAC is a mixed-signal macro. Its analog output is not
+  an ordinary digital register endpoint.
+
+Therefore, their interface paths are not automatically included in
+the default register-to-register timing reports.
+
+### What is needed to time paths into or out of these macros?
+
+- `create_clock` defines the reference clock.
+- `create_generated_clock` defines a PLL-generated clock.
+- `set_input_delay` constrains input interface paths.
+- `set_output_delay` constrains output interface paths.
+- Liberty timing models describe available macro timing arcs.
+- Appropriate clock relationships define synchronous or asynchronous
+  clock domains.
+
+For the analog DAC output, an appropriate analog/interface model is
+also needed. Ordinary digital STA alone cannot characterize its analog
+behavior. These constraints and models must reflect the actual
+interfaces and timing relationships.
+
+### Handwritten Step 6 explanation
+
+![Step 6 handwritten explanation - page 1](STA_Study/screenshots/step6_pll_dac_constraints1.jpeg)
+
+![Step 6 handwritten explanation - page 2](STA_Study/screenshots/step6_pll_dac_constraints2.jpeg)
+
+### Step 6 conclusion
+
+PLL and DAC interface paths are not automatically covered by default
+reg2reg reports. Analyzing them requires suitable macro timing models,
+clock definitions, clock relationships, and interface constraints.
