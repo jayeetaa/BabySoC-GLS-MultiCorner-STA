@@ -160,7 +160,7 @@ H_{\text{predicted}}=+0.64-0.10
 \boxed{H_{\text{predicted}}=+0.54\text{ ns}}
 \]
 
-These are first-order hand predictions, assuming the same critical paths remain worst. Actual results will be checked in Step 4.
+These are first-order hand predictions, assuming the same critical paths remain worst. The actual custom STA results are compared with these predictions in Step 4.
 
 ### Handwritten prediction
 
@@ -172,7 +172,90 @@ The handwritten graph shows the expected trend across all 13 PVT corners. The cu
 
 ![Step 3 expected setup slack graph](STA_Study/screenshots/step3_expected_setup_slack_graph.jpeg)
 
-## Steps 4-6
+## Step 4 - Custom Multi-Corner STA
+
+### Custom timing constraints
+
+The custom analysis uses the assigned constraints on `pll/CLK`:
+
+- Clock period: 12.00 ns
+- Setup uncertainty: 0.35 ns
+- Hold uncertainty: 0.10 ns
+- PVT corners analyzed: 13
+
+The custom SDC is saved at `STA_Study/constraints/custom.sdc`.
+
+### Custom STA results
+
+| PVT Corner | Worst Setup Slack (ns) | Worst Hold Slack (ns) | Setup WNS (ns) | Setup TNS (ns) |
+|---|---:|---:|---:|---:|
+| tt_025C_1v80 | 2.81 | 0.21 | 0.00 | 0.00 |
+| ff_100C_1v65 | 3.88 | 0.15 | 0.00 | 0.00 |
+| ff_100C_1v95 | 5.09 | 0.10 | 0.00 | 0.00 |
+| ff_n40C_1v56 | 2.58 | 0.19 | 0.00 | 0.00 |
+| ff_n40C_1v65 | 3.88 | 0.16 | 0.00 | 0.00 |
+| ff_n40C_1v76 | 4.60 | 0.12 | 0.00 | 0.00 |
+| ss_100C_1v40 | -11.56 | 0.81 | -11.56 | -7326.51 |
+| ss_100C_1v60 | -4.14 | 0.54 | -4.14 | -2432.02 |
+| ss_n40C_1v28 | -55.92 | 1.73 | -55.92 | -34720.10 |
+| ss_n40C_1v35 | -34.74 | 1.25 | -34.74 | -21760.56 |
+| ss_n40C_1v40 | -25.67 | 1.02 | -25.67 | -15869.89 |
+| ss_n40C_1v44 | -20.68 | 0.89 | -20.68 | -12396.65 |
+| ss_n40C_1v76 | -3.03 | 0.40 | -3.03 | -1248.37 |
+
+All 13 corners have zero hold WNS and zero hold TNS, indicating no hold violations.
+
+### Reference versus custom comparison
+
+The following graphs compare the Step 2 reference constraints against the Step 4 custom constraints across all 13 PVT corners.
+
+**1. Worst setup slack**
+
+![Worst setup slack comparison](STA_Study/graphs/worst_setup_slack_comparison.png)
+
+**2. Worst hold slack**
+
+![Worst hold slack comparison](STA_Study/graphs/worst_hold_slack_comparison.png)
+
+**3. Setup WNS**
+
+![Setup WNS comparison](STA_Study/graphs/setup_wns_comparison.png)
+
+**4. Setup TNS**
+
+![Setup TNS comparison](STA_Study/graphs/setup_tns_comparison.png)
+
+### Focus-corner prediction versus actual result
+
+Focus corner: `ss_100C_1v60`
+
+| Metric | Hand prediction (ns) | Actual custom STA (ns) |
+|---|---:|---:|
+| Worst setup slack | -4.14 | -4.14 |
+| Worst hold slack | +0.54 | +0.54 |
+
+The actual custom STA results match the handwritten first-order predictions at the displayed precision. Setup timing remains violated at this corner, while hold timing passes.
+
+### Evidence and scripts
+
+- `STA_Study/constraints/custom.sdc` - Custom clock and uncertainty constraints.
+- `STA_Study/scripts/custom_mc_sta.tcl` - Custom multi-corner STA script.
+- `STA_Study/scripts/plot_sta_comparison.py` - Python script used to generate the four comparison graphs.
+- `STA_Study/reports/custom_mc_sta.log` - Complete custom STA report.
+- `STA_Study/graphs/` - Four reference-versus-custom comparison graphs.
+
+### Step 4 conclusion
+
+Increasing the clock period from 10 ns to 12 ns improves setup slack across all 13 corners. At the focus corner, setup slack improves from -5.79 ns to -4.14 ns, while hold slack decreases from +0.64 ns to +0.54 ns. The 0.35 ns setup uncertainty and 0.10 ns hold uncertainty are included in these results. Both focus-corner results match the hand predictions at the displayed precision.
+
+---
+
+## Step 5 - Focus-Corner Timing Path Analysis
 
 Pending completion.
 
+---
+
+## Step 6 - PLL/DAC Timing Constraints
+
+Pending completion.
