@@ -59,7 +59,10 @@ Detailed values: [GLS checkpoint results](GLS_Study/checkpoint_results.txt)
 
 ### Hand-drawn GLS and STA flow diagram
 
-*To be added: photograph of the required hand-drawn paper diagram.*
+![Hand-drawn BabySoC GLS and STA flow diagram](STA_Study/screenshots/gls%20sta%20block%20diagram.jpeg)
+
+The diagram shows the synthesized BabySoC, OpenSTA, the 13 PVT corners,
+and timing analysis using `report_checks`.
 
 ## Step 2 - Reference Multi-Corner STA
 
