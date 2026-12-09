@@ -374,3 +374,17 @@ interfaces and timing relationships.
 PLL and DAC interface paths are not automatically covered by default
 reg2reg reports. Analyzing them requires suitable macro timing models,
 clock definitions, clock relationships, and interface constraints.
+
+---
+
+## Overall Conclusion
+
+The GLS comparison confirmed that `RV_TO_DAC` matches at the
+30.15 us checkpoint, although the synthesized digital DAC output
+does not preserve the pre-synthesis analog `OUT` interface.
+The hand-predicted setup and hold slacks at `ss_100C_1v60`
+matched the custom STA results at the displayed precision.
+Increasing the clock period improved setup slack, while the
+assigned uncertainties reduced the available setup and hold margins.
+The multi-corner analysis identified setup violations in the slow
+corners, demonstrating the importance of PVT-aware timing analysis.
