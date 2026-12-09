@@ -124,7 +124,55 @@ Positive worst setup slack means no setup violation at that corner. Negative set
 
 The reference analysis shows that setup timing is violated in the slow corners, with the most negative setup slack at `ss_n40C_1v28` (-57.57 ns). The assigned focus corner `ss_100C_1v60` has a setup violation of -5.79 ns but passes hold timing with +0.64 ns slack. These reference results will be used for the Step 3 hand prediction and subsequent custom-constraint analysis.
 
-## Steps 3-6
+## Step 3 - Hand Prediction
+
+**Focus corner:** `ss_100C_1v60`
+
+The Step 2 reference results at the focus corner were:
+- Reference clock period: 10.00 ns
+- Worst setup slack: -5.79 ns
+- Worst hold slack: +0.64 ns
+
+The assigned custom constraints are:
+- Clock period: 12.00 ns
+- Setup uncertainty: 0.35 ns
+- Hold uncertainty: 0.10 ns
+
+### Predicted setup slack
+
+The clock period increases by 2 ns. The setup uncertainty reduces the expected improvement.
+
+\[
+S_{\text{predicted}}=-5.79+(12-10)-0.35
+\]
+
+\[
+\boxed{S_{\text{predicted}}=-4.14\text{ ns}}
+\]
+
+### Predicted hold slack
+
+\[
+H_{\text{predicted}}=+0.64-0.10
+\]
+
+\[
+\boxed{H_{\text{predicted}}=+0.54\text{ ns}}
+\]
+
+These are first-order hand predictions, assuming the same critical paths remain worst. Actual results will be checked in Step 4.
+
+### Handwritten prediction
+
+![Step 3 handwritten setup and hold prediction](STA_Study/screenshots/step3_hand_prediction.jpeg)
+
+### Expected setup-slack-versus-corner graph
+
+The handwritten graph shows the expected trend across all 13 PVT corners. The custom curve is a prediction, not measured Step 4 data.
+
+![Step 3 expected setup slack graph](STA_Study/screenshots/step3_expected_setup_slack_graph.jpeg)
+
+## Steps 4-6
 
 Pending completion.
 
