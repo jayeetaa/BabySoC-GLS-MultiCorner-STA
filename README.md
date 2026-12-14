@@ -121,7 +121,7 @@ Positive worst setup slack means no setup violation at that corner. Negative set
 
 ![Focus corner setup path](STA_Study/screenshots/reference_focus_setup_path.png)
 
-**Worst hold path:** Startpoint `_8641_`, endpoint `_9483_`, slack +0.64 ns.
+**Worst hold path:** Startpoint `_8641_`, endpoint `_9483_`, slack +0.6420 ns.
 
 ![Focus corner hold path](STA_Study/screenshots/reference_focus_hold_path.png)
 
@@ -144,8 +144,8 @@ The reference analysis shows that setup timing is violated in the slow corners, 
 
 The Step 2 reference results at the focus corner were:
 - Reference clock period: 10.00 ns
-- Worst setup slack: -5.79 ns
-- Worst hold slack: +0.64 ns
+- Worst setup slack: -5.7858 ns
+- Worst hold slack: +0.6420 ns
 
 The assigned custom constraints are:
 - Clock period: 12.00 ns
@@ -298,7 +298,7 @@ The detailed path report was generated using OpenSTA
 - Path type: Maximum (setup)
 - Data arrival time: 15.434 ns
 - Data required time: 11.299 ns
-- Setup slack: **-4.136 ns (VIOLATED)**
+- Setup slack: **-4.1358 ns (VIOLATED)**
 
 There are eight combinational cells between the launching and capturing
 flip-flops:
@@ -328,7 +328,7 @@ Hand-drawn setup path:
 - Path type: Minimum (hold)
 - Data arrival time: 0.531 ns
 - Data required time: -0.011 ns
-- Hold slack: **+0.542 ns (MET)**
+- Hold slack: **+0.5420 ns (MET)**
 
 This is a direct flip-flop-to-flip-flop path with no combinational cells
 between the two registers. The positive hold slack indicates that the
@@ -341,7 +341,7 @@ Hand-drawn hold path:
 ### Step 5 conclusion
 
 At `ss_100C_1v60`, the worst setup path violates timing by 4.136 ns,
-while the worst hold path meets timing with 0.542 ns of positive slack.
+while the worst hold path meets timing with 0.5420 ns of positive slack.
 The setup path contains eight combinational cells, whereas the hold path
 is a direct register-to-register connection.
 
