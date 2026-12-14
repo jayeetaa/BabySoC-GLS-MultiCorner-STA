@@ -19,9 +19,11 @@
 
 ### Synthesis and simulation files
 
-- `GLS_Study/code/yosys.ys` - Yosys synthesis script
-- `GLS_Study/code/testbench.v` - Simulation testbench
-- `GLS_Study/code/vsdbabysoc_synth.v` - Synthesis wrapper
+- `GLS_Study/code/yosys.ys` - Copy of the synthesis script included as assignment evidence; it is not evidence of a successful synthesis run.
+- `GLS_Study/code/testbench.v` - Testbench used for the recorded GLS comparison.
+- `GLS_Study/code/vsdbabysoc_synth.v` - Scalar-port synthesis wrapper included as project evidence; its use in generating the existing netlist is not verified.
+- Original source synthesis script: `src/script/yosys.ys` in the `VSDBabySoC` source repository. This script reads the original RTL and the recorded Yosys log reports a parsing error at the `real` declaration.
+- Existing synthesized netlist: `output/synth/vsdbabysoc.synth.v` in the `VSDBabySoC` source repository.
 
 ### Checkpoint waveforms
 
@@ -47,9 +49,13 @@ Checkpoint: 30.15 us (30150000 ps)
 | OUT | 0.00322580645 | 0 |
 | DAC_REFERENCE_OUT | — | 0.00322580645 |
 
-The digital `RV_TO_DAC` value matches at the checkpoint. The testbench-only `DAC_REFERENCE_OUT` calculation also matches the pre-synthesis analog output.
+The digital `RV_TO_DAC` value matches at the checkpoint. The testbench-only `DAC_REFERENCE_OUT` calculation independently matches the pre-synthesis analog output; it is not the synthesized DAC output.
 
-The actual post-synthesis `OUT` does not match the pre-synthesis analog output. This is because the original analog RTL and the synthesized digital netlist do not have equivalent DAC interfaces. In the original RTL, the top-level declares `VREFH`, `VREFL`, and `OUT` as real-valued signals. However, the synthesis wrapper (`vsdbabysoc_synth.v`) declares these ports as scalar digital signals, and the synthesized netlist also represents them as scalar ports. In addition, the DAC module's port declaration list initially declares `VREFH` and `VREFL` as scalar inputs before redeclaring them as `wire real`. The Yosys synthesis log also records a parsing error when the original RTL's `real` declaration is read by its Verilog-2005 frontend. Therefore, the existing synthesized digital netlist cannot be assumed to preserve the original analog DAC voltage-conversion behavior. The matching `RV_TO_DAC` value confirms that the digital input code matches at the checkpoint, but it does not establish analog output equivalence. The testbench-only `DAC_REFERENCE_OUT` is a separate calculation and is not the synthesized DAC output.
+The actual post-synthesis `OUT` does not match the pre-synthesis analog output. The original RTL top-level declares `OUT`, `VREFH`, and `VREFL` as real-valued signals, whereas the existing synthesized netlist represents these ports as scalar digital signals. The DAC module also has inconsistent port declarations: `VREFH` and `VREFL` are initially declared as scalar inputs and subsequently redeclared as `wire real`. The post-synthesis testbench connects real-valued reference signals to the synthesized top-level ports. Therefore, the synthesized digital interface cannot be assumed to preserve the original analog voltage-conversion behavior.
+
+The testbench-only `DAC_REFERENCE_OUT` is calculated independently from `RV_TO_DAC` and the reference voltages. It is not the synthesized DAC output. At the checkpoint, `RV_TO_DAC` matches in both simulations, the separate reference calculation gives 0.00322580645 V, and the actual post-synthesis `OUT` is 0 V. This confirms that the digital input code matches, but it does not establish analog output equivalence.
+
+There is also an important limitation in the synthesis evidence. The recorded Yosys log reports a parsing error at the original RTL's `real` declaration. The current `src/script/yosys.ys` script reads the original `vsdbabysoc.v`; it does not invoke the separate `vsdbabysoc_synth.v` wrapper. Although an existing synthesized netlist is present and was used for the recorded post-synthesis simulation, its generation cannot be verified from the available script and log. Therefore, these results document the existing netlist simulation, but should not be presented as proof of a reproducible successful Yosys synthesis run.
 
 ### Startup behaviour
 
@@ -149,21 +155,21 @@ The assigned custom constraints are:
 The clock period increases by 2 ns. The setup uncertainty reduces the expected improvement.
 
 \[
-S_{\text{predicted}}=-5.79+(12-10)-0.35
+S_{\text{predicted}}=-5.7858+(12.00-10.00)-0.35
 \]
 
 \[
-\boxed{S_{\text{predicted}}=-4.14\text{ ns}}
+\boxed{S_{\text{predicted}}=-4.1358\text{ ns}}
 \]
 
 ### Predicted hold slack
 
 \[
-H_{\text{predicted}}=+0.64-0.10
+H_{\text{predicted}}=+0.6420-0.10
 \]
 
 \[
-\boxed{H_{\text{predicted}}=+0.54\text{ ns}}
+\boxed{H_{\text{predicted}}=+0.5420\text{ ns}}
 \]
 
 These are first-order hand predictions, assuming the same critical paths remain worst. The actual custom STA results are compared with these predictions in Step 4.
