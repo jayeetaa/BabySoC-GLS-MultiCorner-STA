@@ -7,48 +7,73 @@ REPORTS = BASE / "STA_Study" / "reports"
 OUT = BASE / "STA_Study" / "graphs"
 
 METRICS = {
-    "WORST SETUP SLACK": ("worst_setup_slack_comparison.png",
-                         "Worst Setup Slack", "Slack (ns)"),
-    "WORST HOLD SLACK": ("worst_hold_slack_comparison.png",
-                        "Worst Hold Slack", "Slack (ns)"),
-    "SETUP WNS": ("setup_wns_comparison.png",
-                  "Setup WNS", "WNS (ns)"),
-    "SETUP TNS": ("setup_tns_comparison.png",
-                  "Setup TNS", "TNS (ns)"),
+    "WORST SETUP SLACK": (
+        "worst_setup_slack_comparison.png",
+        "Worst Setup Slack",
+        "Slack (ns)",
+        r"worst slack max",
+    ),
+    "WORST HOLD SLACK": (
+        "worst_hold_slack_comparison.png",
+        "Worst Hold Slack",
+        "Slack (ns)",
+        r"worst slack min",
+    ),
+    "SETUP WNS": (
+        "setup_wns_comparison.png",
+        "Setup WNS",
+        "WNS (ns)",
+        r"wns max",
+    ),
+    "SETUP TNS": (
+        "setup_tns_comparison.png",
+        "Setup TNS",
+        "TNS (ns)",
+        r"tns max",
+    ),
 }
+
 
 def read_log(path):
     content = path.read_text()
     corners = {}
-
-    blocks = re.split(r"(?=^CORNER: )", content, flags=re.MULTILINE)
+    blocks = re.split(r"(?m)(?=^CORNER: )", content)
 
     for block in blocks:
-        match = re.search(r"^CORNER:\s*(\S+)", block, re.MULTILINE)
+        match = re.search(r"(?m)^CORNER:\s*(\S+)", block)
         if not match:
             continue
 
         corner = match.group(1)
+        if corner in corners:
+            raise ValueError(f"Duplicate corner {corner} in {path}")
+
         values = {}
 
-        for metric in METRICS:
+        for metric, (_, _, _, report_key) in METRICS.items():
             pattern = (
-                r"--- " + re.escape(metric) +
-                r" ---\s*([-+]?\d+(?:\.\d+)?)\s*ns"
+                r"(?m)^" + report_key +
+                r"\s+([-+]?(?:\d+(?:\.\d*)?|\.\d+))\s*$"
             )
-            value_match = re.search(pattern, block)
+            value_match = re.search(pattern, block, re.IGNORECASE)
+
             if not value_match:
                 raise ValueError(
-                    f"Missing {metric} value for {corner} in {path}"
+                    f"Missing {metric} ({report_key}) "
+                    f"for {corner} in {path}"
                 )
+
             values[metric] = float(value_match.group(1))
 
         corners[corner] = values
 
     if len(corners) != 13:
-        raise ValueError(f"Expected 13 corners in {path}, found {len(corners)}")
+        raise ValueError(
+            f"Expected 13 corners in {path}, found {len(corners)}"
+        )
 
     return corners
+
 
 reference = read_log(REPORTS / "reference_mc_sta.log")
 custom = read_log(REPORTS / "custom_mc_sta.log")
@@ -59,7 +84,9 @@ if list(reference) != list(custom):
 corner_names = list(reference)
 x = range(len(corner_names))
 
-for metric, (filename, title, ylabel) in METRICS.items():
+OUT.mkdir(parents=True, exist_ok=True)
+
+for metric, (filename, title, ylabel, _) in METRICS.items():
     ref_values = [reference[c][metric] for c in corner_names]
     custom_values = [custom[c][metric] for c in corner_names]
 

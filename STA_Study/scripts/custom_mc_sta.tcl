@@ -30,7 +30,7 @@ foreach corner $corners {
 }
 
 puts "\n===== LOADING SYNTHESIZED BABYSOC ====="
-read_verilog ../output/synth/vsdbabysoc.synth.v
+read_verilog /home/jayee/VSDBabySoC/output/synth/vsdbabysoc.synth.v
 link_design vsdbabysoc
 read_sdc /home/jayee/BabySoC-GLS-MultiCorner-STA/STA_Study/constraints/custom.sdc
 
@@ -52,22 +52,22 @@ foreach corner $corners {
     report_checks -scenes [list $scene] -path_delay min
 
     puts "\n--- WORST SETUP SLACK ---"
-    puts [format "%.2f ns" [worst_slack -scene $scene -max]]
+    report_worst_slack -max -digits 4
 
     puts "\n--- WORST HOLD SLACK ---"
-    puts [format "%.2f ns" [worst_slack -scene $scene -min]]
+    report_worst_slack -min -digits 4
 
     puts "\n--- SETUP WNS ---"
-    puts [format "%.2f ns" [worst_negative_slack -scene $scene -max]]
+    report_wns -max -digits 4
 
     puts "\n--- SETUP TNS ---"
-    puts [format "%.2f ns" [total_negative_slack -scene $scene -max]]
+    report_tns -max -digits 4
 
     puts "\n--- HOLD WNS ---"
-    puts [format "%.2f ns" [worst_negative_slack -scene $scene -min]]
+    report_wns -min -digits 4
 
     puts "\n--- HOLD TNS ---"
-    puts [format "%.2f ns" [total_negative_slack -scene $scene -min]]
+    report_tns -min -digits 4
 }
 
 puts "\n===== CUSTOM MULTI-CORNER STA COMPLETE ====="

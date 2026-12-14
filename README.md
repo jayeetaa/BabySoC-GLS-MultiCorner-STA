@@ -49,7 +49,7 @@ Checkpoint: 30.15 us (30150000 ps)
 
 The digital `RV_TO_DAC` value matches at the checkpoint. The testbench-only `DAC_REFERENCE_OUT` calculation also matches the pre-synthesis analog output.
 
-The actual post-synthesis `OUT` does not match. The real-valued analog DAC interface is reduced to scalar digital ports during synthesis. Therefore, analog output equivalence is not claimed.
+The actual post-synthesis `OUT` does not match. The RTL top-level declares `OUT`, `VREFH`, and `VREFL` as real-valued signals, but the synthesized netlist represents `OUT`, `VREFH`, and `VREFL` as scalar digital ports. In addition, the DAC module itself declares `VREFH` and `VREFL` as scalar inputs rather than real-valued ports. Yosys therefore does not preserve the real-valued analog DAC behavior in the synthesized digital netlist. The matching `RV_TO_DAC` value confirms that the digital input code matches; it does not establish analog output equivalence.
 
 ### Startup behaviour
 
@@ -74,23 +74,25 @@ Constraint file: `STA_Study/constraints/reference.sdc`
 
 The synthesized BabySoC netlist was analyzed using OpenSTA 3.2.0 across all 13 SKY130 process-voltage-temperature corners.
 
+Each PVT corner was analyzed in a separate OpenSTA process. Each process loaded only that corner's standard-cell Liberty file, together with the PLL and DAC macro Liberty files, before reading the applicable SDC and reporting timing metrics. This avoids treating global multi-scene WNS/TNS summaries as if they were individual per-corner results. The per-corner reports include worst setup slack, worst hold slack, setup WNS/TNS, and hold WNS/TNS.
+
 ### Multi-corner results
 
 | Corner | Worst setup slack (ns) | Worst hold slack (ns) | Setup WNS (ns) | Setup TNS (ns) |
 |---|---:|---:|---:|---:|
-| tt_025C_1v80 | 1.16 | 0.31 | 0.00 | 0.00 |
-| ff_100C_1v65 | 2.23 | 0.25 | 0.00 | 0.00 |
-| ff_100C_1v95 | 3.44 | 0.20 | 0.00 | 0.00 |
-| ff_n40C_1v56 | 0.93 | 0.29 | 0.00 | 0.00 |
-| ff_n40C_1v65 | 2.23 | 0.26 | 0.00 | 0.00 |
-| ff_n40C_1v76 | 2.95 | 0.22 | 0.00 | 0.00 |
-| ss_100C_1v40 | -13.21 | 0.91 | -13.21 | -8787.38 |
-| ss_100C_1v60 | -5.79 | 0.64 | -5.79 | -3645.24 |
-| ss_n40C_1v28 | -57.57 | 1.83 | -57.57 | -36352.76 |
-| ss_n40C_1v35 | -36.39 | 1.35 | -36.39 | -23366.01 |
-| ss_n40C_1v40 | -27.32 | 1.12 | -27.32 | -17448.94 |
-| ss_n40C_1v44 | -22.33 | 0.99 | -22.33 | -13949.33 |
-| ss_n40C_1v76 | -4.68 | 0.50 | -4.68 | -2393.55 |
+| tt_025C_1v80 | 1.1624 | 0.3096 | 0.0000 | 0.0000 |
+| ff_100C_1v65 | 2.2258 | 0.2491 | 0.0000 | 0.0000 |
+| ff_100C_1v95 | 3.4394 | 0.1960 | 0.0000 | 0.0000 |
+| ff_n40C_1v56 | 0.9307 | 0.2915 | 0.0000 | 0.0000 |
+| ff_n40C_1v65 | 2.2281 | 0.2551 | 0.0000 | 0.0000 |
+| ff_n40C_1v76 | 2.9488 | 0.2243 | 0.0000 | 0.0000 |
+| ss_100C_1v40 | -13.2133 | 0.9053 | -13.2133 | -8787.3848 |
+| ss_100C_1v60 | -5.7858 | 0.6420 | -5.7858 | -3645.2351 |
+| ss_n40C_1v28 | -57.5673 | 1.8296 | -57.5673 | -36352.7539 |
+| ss_n40C_1v35 | -36.3905 | 1.3475 | -36.3905 | -23366.0137 |
+| ss_n40C_1v40 | -27.3174 | 1.1249 | -27.3174 | -17448.9375 |
+| ss_n40C_1v44 | -22.3277 | 0.9909 | -22.3277 | -13949.3311 |
+| ss_n40C_1v76 | -4.6786 | 0.5038 | -4.6786 | -2393.5452 |
 
 All 13 corners reported zero hold WNS and zero hold TNS, indicating no hold violations.
 
@@ -98,16 +100,16 @@ Positive worst setup slack means no setup violation at that corner. Negative set
 
 ### Focus corner: ss_100C_1v60
 
-- Worst setup slack: -5.79 ns (VIOLATED).
-- Worst hold slack: +0.64 ns (MET).
-- Setup WNS: -5.79 ns.
-- Setup TNS: -3645.24 ns.
-- Hold WNS: 0.00 ns.
-- Hold TNS: 0.00 ns.
+- Worst setup slack: -5.7858 ns (VIOLATED).
+- Worst hold slack: +0.6420 ns (MET).
+- Setup WNS: -5.7858 ns.
+- Setup TNS: -3645.2351 ns.
+- Hold WNS: 0.0000 ns.
+- Hold TNS: 0.0000 ns.
 
 ### Focus-corner timing paths
 
-**Worst setup path:** Startpoint `_9493_`, endpoint `_8721_`, slack -5.79 ns.
+**Worst setup path:** Startpoint `_9493_`, endpoint `_8721_`, slack -5.7858 ns.
 
 ![Focus corner setup path](STA_Study/screenshots/reference_focus_setup_path.png)
 
@@ -119,6 +121,7 @@ Positive worst setup slack means no setup violation at that corner. Negative set
 
 - `STA_Study/scripts/reference_mc_sta.tcl` - Multi-corner STA script.
 - `STA_Study/scripts/corners.txt` - List of 13 corners.
+- `STA_Study/scripts/run_one_corner.tcl` - Runs STA for one PVT corner in an independent OpenSTA process.
 - `STA_Study/constraints/reference.sdc` - Reference timing constraints.
 - `STA_Study/reports/reference_mc_sta.log` - Complete STA report.
 - `STA_Study/screenshots/` - Terminal evidence and timing-path screenshots.
@@ -192,25 +195,34 @@ The custom SDC is saved at `STA_Study/constraints/custom.sdc`.
 
 | PVT Corner | Worst Setup Slack (ns) | Worst Hold Slack (ns) | Setup WNS (ns) | Setup TNS (ns) |
 |---|---:|---:|---:|---:|
-| tt_025C_1v80 | 2.81 | 0.21 | 0.00 | 0.00 |
-| ff_100C_1v65 | 3.88 | 0.15 | 0.00 | 0.00 |
-| ff_100C_1v95 | 5.09 | 0.10 | 0.00 | 0.00 |
-| ff_n40C_1v56 | 2.58 | 0.19 | 0.00 | 0.00 |
-| ff_n40C_1v65 | 3.88 | 0.16 | 0.00 | 0.00 |
-| ff_n40C_1v76 | 4.60 | 0.12 | 0.00 | 0.00 |
-| ss_100C_1v40 | -11.56 | 0.81 | -11.56 | -7326.51 |
-| ss_100C_1v60 | -4.14 | 0.54 | -4.14 | -2432.02 |
-| ss_n40C_1v28 | -55.92 | 1.73 | -55.92 | -34720.10 |
-| ss_n40C_1v35 | -34.74 | 1.25 | -34.74 | -21760.56 |
-| ss_n40C_1v40 | -25.67 | 1.02 | -25.67 | -15869.89 |
-| ss_n40C_1v44 | -20.68 | 0.89 | -20.68 | -12396.65 |
-| ss_n40C_1v76 | -3.03 | 0.40 | -3.03 | -1248.37 |
+| tt_025C_1v80 | 2.8124 | 0.2096 | 0.0000 | 0.0000 |
+| ff_100C_1v65 | 3.8758 | 0.1491 | 0.0000 | 0.0000 |
+| ff_100C_1v95 | 5.0894 | 0.0960 | 0.0000 | 0.0000 |
+| ff_n40C_1v56 | 2.5807 | 0.1915 | 0.0000 | 0.0000 |
+| ff_n40C_1v65 | 3.8781 | 0.1551 | 0.0000 | 0.0000 |
+| ff_n40C_1v76 | 4.5988 | 0.1243 | 0.0000 | 0.0000 |
+| ss_100C_1v40 | -11.5633 | 0.8053 | -11.5633 | -7326.5073 |
+| ss_100C_1v60 | -4.1358 | 0.5420 | -4.1358 | -2432.0159 |
+| ss_n40C_1v28 | -55.9173 | 1.7296 | -55.9173 | -34720.0977 |
+| ss_n40C_1v35 | -34.7405 | 1.2475 | -34.7405 | -21760.5645 |
+| ss_n40C_1v40 | -25.6674 | 1.0249 | -25.6674 | -15869.8867 |
+| ss_n40C_1v44 | -20.6777 | 0.8909 | -20.6777 | -12396.6475 |
+| ss_n40C_1v76 | -3.0286 | 0.4038 | -3.0286 | -1248.3687 |
+
+### Custom focus corner: ss_100C_1v60
+
+- Worst setup slack: -4.1358 ns (VIOLATED).
+- Worst hold slack: +0.5420 ns (MET).
+- Setup WNS: -4.1358 ns.
+- Setup TNS: -2432.0159 ns.
+- Hold WNS: 0.0000 ns.
+- Hold TNS: 0.0000 ns.
 
 All 13 corners have zero hold WNS and zero hold TNS, indicating no hold violations.
 
 ### Reference versus custom comparison
 
-The following graphs compare the Step 2 reference constraints against the Step 4 custom constraints across all 13 PVT corners.
+The following graphs compare the Step 2 reference constraints against the Step 4 custom constraints across all 13 PVT corners. This is a comparison of two constraint configurations: the reference uses a 10.00 ns clock without uncertainty, while the custom configuration uses a 12.00 ns clock with 0.35 ns setup uncertainty and 0.10 ns hold uncertainty. The improvement must not be interpreted as an isolated library-speed comparison.
 
 **1. Worst setup slack**
 
@@ -242,7 +254,8 @@ The actual custom STA results match the handwritten first-order predictions at t
 ### Evidence and scripts
 
 - `STA_Study/constraints/custom.sdc` - Custom clock and uncertainty constraints.
-- `STA_Study/scripts/custom_mc_sta.tcl` - Custom multi-corner STA script.
+- `STA_Study/scripts/custom_mc_sta.tcl` - Custom multi-corner STA driver.
+- `STA_Study/scripts/run_one_corner.tcl` - Per-corner OpenSTA analysis script.
 - `STA_Study/scripts/plot_sta_comparison.py` - Python script used to generate the four comparison graphs.
 - `STA_Study/reports/custom_mc_sta.log` - Complete custom STA report.
 - `STA_Study/graphs/` - Four reference-versus-custom comparison graphs.
@@ -337,31 +350,62 @@ is a direct register-to-register connection.
 
 ### Why PLL and DAC do not appear in reg2reg reports
 
-The default `report_checks` reg2reg analysis focuses on timing paths
-between sequential elements controlled by defined clocks.
+The default `report_checks` reg2reg analysis focuses on paths between
+sequential elements controlled by defined clocks.
 
-- **PLL:** The PLL is a clock-generation macro. Its internal circuitry
-  is not ordinary sequential logic in the synthesized BabySoC netlist.
-- **DAC:** The DAC is a mixed-signal macro. Its analog output is not
-  an ordinary digital register endpoint.
+- **PLL:** The PLL is a clock-generation macro. Its output `CLK` is
+  declared in the Liberty model, but the current `avsdpll.lib` contains
+  no clock-to-output timing arcs or delay/transition tables.
+- **DAC:** The DAC is a mixed-signal macro. Its analog `OUT` is not an
+  ordinary digital register endpoint. The current `avsddac.lib` declares
+  the `D[9:0]` input bus and pin capacitances, but contains no setup/hold
+  timing arcs for a synchronous DAC interface.
 
-Therefore, their interface paths are not automatically included in
-the default register-to-register timing reports.
+Therefore, the current macro models are insufficient to fully time
+PLL-generated clock paths or synchronous core-to-DAC input paths.
+The existing reg2reg results should not be interpreted as complete
+PLL/DAC interface timing analysis.
 
-### What is needed to time paths into or out of these macros?
+### Liberty timing information needed
 
-- `create_clock` defines the reference clock.
-- `create_generated_clock` defines a PLL-generated clock.
-- `set_input_delay` constrains input interface paths.
-- `set_output_delay` constrains output interface paths.
-- Liberty timing models describe available macro timing arcs.
-- Appropriate clock relationships define synchronous or asynchronous
-  clock domains.
+**PLL model (`avsdpll.lib`):**
 
-For the analog DAC output, an appropriate analog/interface model is
-also needed. Ordinary digital STA alone cannot characterize its analog
-behavior. These constraints and models must reflect the actual
-interfaces and timing relationships.
+- The `CLK` output needs valid clock-to-output timing arcs.
+- The arcs need appropriate `timing_type`, `related_pin`, and
+  rise/fall delay and transition tables.
+- A generated clock should be defined on the PLL output when the
+  actual PLL frequency and clock relationship are known.
+- The numerical timing values must come from the characterized PLL
+  model or its specification; they must not be guessed.
+
+**DAC model (`avsddac.lib`):**
+
+- The digital input bus `D[9:0]` already has pin declarations and
+  input capacitance entries.
+- If the DAC captures data synchronously, its Liberty model needs
+  setup and hold timing arcs relative to the actual capture clock,
+  with characterized timing tables.
+- If the DAC interface is asynchronous, appropriate interface
+  constraints, such as output delays for the driving core paths,
+  must be based on the DAC interface specification.
+- The analog `OUT` requires analog/interface characterization;
+  ordinary digital STA cannot model the analog conversion behavior.
+
+### SDC constraints and clock relationships
+
+- `create_clock` defines a reference clock.
+- `create_generated_clock` defines a derived clock when the PLL
+  output relationship is known.
+- `set_input_delay` and `set_output_delay` constrain external
+  interface timing relative to defined clocks.
+- Liberty timing models provide characterized cell and macro
+  timing arcs.
+- Clock groups and relationships must reflect whether domains
+  are synchronous or asynchronous.
+
+The present PLL and DAC Liberty files are simplified interface
+models. They do not contain enough characterized timing information
+to claim complete timing coverage through these macros.
 
 ### Handwritten Step 6 explanation
 

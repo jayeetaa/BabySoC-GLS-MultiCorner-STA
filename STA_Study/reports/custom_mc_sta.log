@@ -2,55 +2,16 @@ OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
 License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
 
 This is free software, and you are free to change and redistribute it
-under certain conditions; type `show_copying' for details. 
+under certain conditions; type `show_copying' for details.
 This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
-===== LOADING MACRO LIBRARIES =====
-
-===== LOADING 13 STANDARD-CELL CORNERS =====
-Loading tt_025C_1v80
-Loading ff_100C_1v65
-Loading ff_100C_1v95
-Loading ff_n40C_1v56
-Loading ff_n40C_1v65
-Loading ff_n40C_1v76
-Loading ss_100C_1v40
-Loading ss_100C_1v60
-Loading ss_n40C_1v28
-Loading ss_n40C_1v35
-Loading ss_n40C_1v40
-Loading ss_n40C_1v44
-Loading ss_n40C_1v76
-
-===== DEFINING CUSTOM SCENES =====
-Defined custom_tt_025C_1v80
-Defined custom_ff_100C_1v65
-Defined custom_ff_100C_1v95
-Defined custom_ff_n40C_1v56
-Defined custom_ff_n40C_1v65
-Defined custom_ff_n40C_1v76
-Defined custom_ss_100C_1v40
-Defined custom_ss_100C_1v60
-Defined custom_ss_n40C_1v28
-Defined custom_ss_n40C_1v35
-Defined custom_ss_n40C_1v40
-Defined custom_ss_n40C_1v44
-Defined custom_ss_n40C_1v76
-
-===== LOADING SYNTHESIZED BABYSOC =====
-
-===== CUSTOM MULTI-CORNER STA RESULTS =====
-
-==============================================
 CORNER: tt_025C_1v80
-SCENE: custom_tt_025C_1v80
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9604_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9451_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_tt_025C_1v80
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -84,7 +45,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_tt_025C_1v80
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -111,34 +71,38 @@ Corner: custom_tt_025C_1v80
 
 
 --- WORST SETUP SLACK ---
-2.81 ns
+worst slack max 2.8124
 
 --- WORST HOLD SLACK ---
-0.21 ns
+worst slack min 0.2096
 
 --- SETUP WNS ---
-0.00 ns
+wns max 0.0000
 
 --- SETUP TNS ---
-0.00 ns
+tns max 0.0000
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ff_100C_1v65
-SCENE: custom_ff_100C_1v65
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9604_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9227_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ff_100C_1v65
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -171,7 +135,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ff_100C_1v65
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -198,34 +161,38 @@ Corner: custom_ff_100C_1v65
 
 
 --- WORST SETUP SLACK ---
-3.88 ns
+worst slack max 3.8758
 
 --- WORST HOLD SLACK ---
-0.15 ns
+worst slack min 0.1491
 
 --- SETUP WNS ---
-0.00 ns
+wns max 0.0000
 
 --- SETUP TNS ---
-0.00 ns
+tns max 0.0000
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ff_100C_1v95
-SCENE: custom_ff_100C_1v95
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9604_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9227_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ff_100C_1v95
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -258,7 +225,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ff_100C_1v95
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -285,34 +251,38 @@ Corner: custom_ff_100C_1v95
 
 
 --- WORST SETUP SLACK ---
-5.09 ns
+worst slack max 5.0894
 
 --- WORST HOLD SLACK ---
-0.10 ns
+worst slack min 0.0960
 
 --- SETUP WNS ---
-0.00 ns
+wns max 0.0000
 
 --- SETUP TNS ---
-0.00 ns
+tns max 0.0000
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ff_n40C_1v56
-SCENE: custom_ff_n40C_1v56
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9493_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _8721_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ff_n40C_1v56
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -351,7 +321,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ff_n40C_1v56
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -378,34 +347,38 @@ Corner: custom_ff_n40C_1v56
 
 
 --- WORST SETUP SLACK ---
-2.58 ns
+worst slack max 2.5807
 
 --- WORST HOLD SLACK ---
-0.19 ns
+worst slack min 0.1915
 
 --- SETUP WNS ---
-0.00 ns
+wns max 0.0000
 
 --- SETUP TNS ---
-0.00 ns
+tns max 0.0000
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ff_n40C_1v65
-SCENE: custom_ff_n40C_1v65
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9604_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9227_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ff_n40C_1v65
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -438,7 +411,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ff_n40C_1v65
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -465,34 +437,38 @@ Corner: custom_ff_n40C_1v65
 
 
 --- WORST SETUP SLACK ---
-3.88 ns
+worst slack max 3.8781
 
 --- WORST HOLD SLACK ---
-0.16 ns
+worst slack min 0.1551
 
 --- SETUP WNS ---
-0.00 ns
+wns max 0.0000
 
 --- SETUP TNS ---
-0.00 ns
+tns max 0.0000
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ff_n40C_1v76
-SCENE: custom_ff_n40C_1v76
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9604_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9227_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ff_n40C_1v76
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -525,7 +501,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ff_n40C_1v76
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -552,34 +527,38 @@ Corner: custom_ff_n40C_1v76
 
 
 --- WORST SETUP SLACK ---
-4.60 ns
+worst slack max 4.5988
 
 --- WORST HOLD SLACK ---
-0.12 ns
+worst slack min 0.1243
 
 --- SETUP WNS ---
-0.00 ns
+wns max 0.0000
 
 --- SETUP TNS ---
-0.00 ns
+tns max 0.0000
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ss_100C_1v40
-SCENE: custom_ss_100C_1v40
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9493_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _8721_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ss_100C_1v40
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -618,7 +597,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ss_100C_1v40
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -645,34 +623,38 @@ Corner: custom_ss_100C_1v40
 
 
 --- WORST SETUP SLACK ---
--11.56 ns
+worst slack max -11.5633
 
 --- WORST HOLD SLACK ---
-0.81 ns
+worst slack min 0.8053
 
 --- SETUP WNS ---
--11.56 ns
+wns max -11.5633
 
 --- SETUP TNS ---
--7326.51 ns
+tns max -7326.5073
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ss_100C_1v60
-SCENE: custom_ss_100C_1v60
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9493_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _8721_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ss_100C_1v60
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -711,7 +693,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ss_100C_1v60
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -738,34 +719,38 @@ Corner: custom_ss_100C_1v60
 
 
 --- WORST SETUP SLACK ---
--4.14 ns
+worst slack max -4.1358
 
 --- WORST HOLD SLACK ---
-0.54 ns
+worst slack min 0.5420
 
 --- SETUP WNS ---
--4.14 ns
+wns max -4.1358
 
 --- SETUP TNS ---
--2432.02 ns
+tns max -2432.0159
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ss_n40C_1v28
-SCENE: custom_ss_n40C_1v28
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9494_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _8753_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ss_n40C_1v28
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -804,7 +789,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ss_n40C_1v28
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -831,34 +815,38 @@ Corner: custom_ss_n40C_1v28
 
 
 --- WORST SETUP SLACK ---
--55.92 ns
+worst slack max -55.9173
 
 --- WORST HOLD SLACK ---
-1.73 ns
+worst slack min 1.7296
 
 --- SETUP WNS ---
--55.92 ns
+wns max -55.9173
 
 --- SETUP TNS ---
--34720.10 ns
+tns max -34720.0977
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ss_n40C_1v35
-SCENE: custom_ss_n40C_1v35
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9494_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _8721_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ss_n40C_1v35
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -897,7 +885,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ss_n40C_1v35
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -924,34 +911,38 @@ Corner: custom_ss_n40C_1v35
 
 
 --- WORST SETUP SLACK ---
--34.74 ns
+worst slack max -34.7405
 
 --- WORST HOLD SLACK ---
-1.25 ns
+worst slack min 1.2475
 
 --- SETUP WNS ---
--34.74 ns
+wns max -34.7405
 
 --- SETUP TNS ---
--21760.56 ns
+tns max -21760.5645
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ss_n40C_1v40
-SCENE: custom_ss_n40C_1v40
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9494_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _8721_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ss_n40C_1v40
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -990,7 +981,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ss_n40C_1v40
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -1017,34 +1007,38 @@ Corner: custom_ss_n40C_1v40
 
 
 --- WORST SETUP SLACK ---
--25.67 ns
+worst slack max -25.6674
 
 --- WORST HOLD SLACK ---
-1.02 ns
+worst slack min 1.0249
 
 --- SETUP WNS ---
--25.67 ns
+wns max -25.6674
 
 --- SETUP TNS ---
--15869.89 ns
+tns max -15869.8867
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ss_n40C_1v44
-SCENE: custom_ss_n40C_1v44
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9493_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _8721_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ss_n40C_1v44
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -1083,7 +1077,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ss_n40C_1v44
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -1110,34 +1103,38 @@ Corner: custom_ss_n40C_1v44
 
 
 --- WORST SETUP SLACK ---
--20.68 ns
+worst slack max -20.6777
 
 --- WORST HOLD SLACK ---
-0.89 ns
+worst slack min 0.8909
 
 --- SETUP WNS ---
--20.68 ns
+wns max -20.6777
 
 --- SETUP TNS ---
--12396.65 ns
+tns max -12396.6475
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
+tns min 0.0000
 
-==============================================
+
+OpenSTA 3.2.0 7719ec8134 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details.
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
 CORNER: ss_n40C_1v76
-SCENE: custom_ss_n40C_1v76
-==============================================
+RESULT_TYPE: custom
 
 --- SETUP PATH ---
 Startpoint: _9493_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _8721_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
-Corner: custom_ss_n40C_1v76
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -1176,7 +1173,6 @@ Startpoint: _8641_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: _9483_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
-Corner: custom_ss_n40C_1v76
 
   Delay    Time   Description
 ---------------------------------------------------------
@@ -1203,21 +1199,19 @@ Corner: custom_ss_n40C_1v76
 
 
 --- WORST SETUP SLACK ---
--3.03 ns
+worst slack max -3.0286
 
 --- WORST HOLD SLACK ---
-0.40 ns
+worst slack min 0.4038
 
 --- SETUP WNS ---
--3.03 ns
+wns max -3.0286
 
 --- SETUP TNS ---
--1248.37 ns
+tns max -1248.3687
 
 --- HOLD WNS ---
-0.00 ns
+wns min 0.0000
 
 --- HOLD TNS ---
-0.00 ns
-
-===== CUSTOM MULTI-CORNER STA COMPLETE =====
+tns min 0.0000
