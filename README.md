@@ -136,7 +136,7 @@ Positive worst setup slack means no setup violation at that corner. Negative set
 
 ### Step 2 conclusion
 
-The reference analysis shows that setup timing is violated in the slow corners, with the most negative setup slack at `ss_n40C_1v28` (-57.57 ns). The assigned focus corner `ss_100C_1v60` has a setup violation of -5.79 ns but passes hold timing with +0.64 ns slack. These reference results will be used for the Step 3 hand prediction and subsequent custom-constraint analysis.
+The reference analysis shows that setup timing is violated in the slow corners, with the most negative setup slack at `ss_n40C_1v28` (-57.5673 ns). The assigned focus corner `ss_100C_1v60` has a setup violation of -5.7858 ns but passes hold timing with +0.6420 ns slack. These reference results will be used for the Step 3 hand prediction and subsequent custom-constraint analysis.
 
 ## Step 3 - Hand Prediction
 
@@ -254,8 +254,8 @@ Focus corner: `ss_100C_1v60`
 
 | Metric | Hand prediction (ns) | Actual custom STA (ns) |
 |---|---:|---:|
-| Worst setup slack | -4.14 | -4.14 |
-| Worst hold slack | +0.54 | +0.54 |
+| Worst setup slack | -4.1358 | -4.1358 |
+| Worst hold slack | +0.5420 | +0.5420 |
 
 The actual custom STA results match the handwritten first-order predictions at the displayed precision. Setup timing remains violated at this corner, while hold timing passes.
 
@@ -270,7 +270,7 @@ The actual custom STA results match the handwritten first-order predictions at t
 
 ### Step 4 conclusion
 
-Increasing the clock period from 10 ns to 12 ns improves setup slack across all 13 corners. At the focus corner, setup slack improves from -5.79 ns to -4.14 ns, while hold slack decreases from +0.64 ns to +0.54 ns. The 0.35 ns setup uncertainty and 0.10 ns hold uncertainty are included in these results. Both focus-corner results match the hand predictions at the displayed precision.
+Increasing the clock period from 10 ns to 12 ns improves setup slack across all 13 corners. At the focus corner, setup slack improves from -5.7858 ns to -4.1358 ns, while hold slack decreases from +0.6420 ns to +0.5420 ns. The 0.35 ns setup uncertainty and 0.10 ns hold uncertainty are included in these results. Both focus-corner results match the hand predictions at the displayed precision.
 
 ---
 
@@ -340,7 +340,7 @@ Hand-drawn hold path:
 
 ### Step 5 conclusion
 
-At `ss_100C_1v60`, the worst setup path violates timing by 4.136 ns,
+At `ss_100C_1v60`, the worst setup path violates timing by 4.1358 ns,
 while the worst hold path meets timing with 0.5420 ns of positive slack.
 The setup path contains eight combinational cells, whereas the hold path
 is a direct register-to-register connection.
